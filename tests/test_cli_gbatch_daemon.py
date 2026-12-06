@@ -472,6 +472,11 @@ async def test_mount_as_cwd_with_name():
             "mount_as_cwd": "gs://bucket/path",
             "project": "my-gcp-project",
             "location": "us-central1",
+            # post_init() resolves the Batch transport; with the default
+            # api="auto" that fetches GCE metadata credentials, which fails
+            # anywhere without ADC. The CLI transport needs no network here,
+            # and this test is about the derived config, not credentials.
+            "api": "cli",
         },
         ["cmd", "--arg", "value", "--name", "MyJob"],
     )
