@@ -4277,7 +4277,7 @@ wheels = [
 
 [[package]]
 name = "xqute"
-version = "2.3.2"
+version = "2.3.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
@@ -4285,9 +4285,9 @@ dependencies = [
     { name = "rich" },
     { name = "simplug" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/63/eb/b6f861187304b87fcbeb147621202c44b83b3d011044c13d645cff78b5ff/xqute-2.3.2.tar.gz", hash = "sha256:c19ff15a574ca040c9bbddd4dae6ae37a8573be993c92f89a0d18494207377c1", size = 756184, upload-time = "2026-12-04T22:43:14.804Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d1/bd/5ce11a6b8a7c5c6e2d5895a8cc1257b322e257faf435fc0b596b90c88428/xqute-2.3.3.tar.gz", hash = "sha256:73ceb9c899090a0d69b2856fc70551c828958c712e2041ce58c83b7c4a5098f8", size = 763358, upload-time = "2026-12-06T06:29:30.167Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/64/65/6c5fd4544ac3ead1b371b43e6efdbfe881e6aca6b450ea97be56d14f2d2c/xqute-2.3.2-py3-none-any.whl", hash = "sha256:b51e69de6df93cea4a9dde98ceea813bce91c70cb9cccdcb91714f5e0142c4d3", size = 61032, upload-time = "2026-12-04T22:43:13.303Z" },
+    { url = "https://files.pythonhosted.org/packages/e2/bb/b8c9b414409c64c8a0ee6a44e41a44965e902fe7ed322a8c24821f646bd4/xqute-2.3.3-py3-none-any.whl", hash = "sha256:d657263f63f37c32d0ad30bafe200b823778c02674f3f1dd68e35d0d72fc97ec", size = 65376, upload-time = "2026-12-06T06:29:29.086Z" },
 ]
 
 [[package]]
