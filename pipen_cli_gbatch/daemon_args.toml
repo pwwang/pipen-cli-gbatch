@@ -225,5 +225,5 @@ help = "Maximum seconds to wait for the job to finish. Job will be killed if it 
 [[groups.arguments]]
 flags = ["--gcloud"]
 type = "str"
-default = "gcloud"
-help = "The path to the gcloud command."
+# default = "gcloud"
+help = "The path to the gcloud command, if None, REST API will be tried"
