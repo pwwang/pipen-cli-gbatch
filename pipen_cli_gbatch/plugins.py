@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import sys
-from typing import Any, Sequence
+from typing import Sequence
 from argparse import Namespace
 from contextlib import suppress
 from pathlib import Path
@@ -191,6 +191,26 @@ class XquteCliGbatchPlugin:
             self.stderr_populator = None
 
 
+def _user_supplied(argv: Sequence[str], option_strings: Sequence[str]) -> bool:
+    """Check if any of the given options was typed on the command line.
+
+    Args:
+        argv: The command line arguments, excluding the program name.
+        option_strings: The option strings to look for, e.g. ``--recheck-interval``.
+
+    Returns:
+        True if the option was given, either as ``--opt value``, ``--opt=value``,
+        or a dotted sub-option ``--opt.sub value``.
+    """
+    accepted = set(option_strings)
+    for tok in argv:
+        head = tok.split("=", 1)[0] if "=" in tok else tok
+        if head in accepted or any(head.startswith(f"{opt}.") for opt in accepted):
+            return True
+
+    return False
+
+
 class CliGbatchPlugin(AsyncCLIPlugin):
     """Simplify running commands via Google Cloud Batch.
 
@@ -315,14 +335,15 @@ class CliGbatchPlugin(AsyncCLIPlugin):
         )
         default_scheduler_opts = defaults.pop("scheduler_opts", {})
 
-        def is_valid(val: Any) -> bool:
-            """Check if a value is valid (not None, not empty string, not empty list).
-            """
-            if val is None:
-                return False
-            if isinstance(val, bool):
-                return True
-            return bool(val)
+        option_strings_by_dest = {
+            action.dest: action.option_strings
+            for action in self.subparser._actions
+        }
+        # Only the arguments before "--" are gbatch's own options, the rest
+        # belong to the command to run.
+        argv = sys.argv[1:]
+        if "--" in argv:
+            argv = argv[: argv.index("--")]
 
         # update parsed with the defaults
         for key, val in default_scheduler_opts.items():
@@ -339,7 +360,9 @@ class CliGbatchPlugin(AsyncCLIPlugin):
             if (
                 key == "command"
                 or val is None
-                or is_valid(getattr(known_parsed, key, None))
+                or _user_supplied(
+                    argv, option_strings_by_dest.get(key, [])
+                )
             ):
                 continue
 

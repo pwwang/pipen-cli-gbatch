@@ -1,13 +1,22 @@
 from __future__ import annotations
 
+import sys
+
 import pytest
 from unittest.mock import AsyncMock, MagicMock, call, patch
 
 from panpath import PanPath
-from argx import Namespace
+from argx import ArgumentParser, Namespace
 from pipen_args.parser_ import _pre_parse
 from pipen_cli_gbatch import CliGbatchPlugin
 from pipen_cli_gbatch.plugins import XquteCliGbatchPlugin
+
+
+def make_plugin_with_real_parser():
+    """Build a plugin whose subparser has real actions for option detection."""
+    parser = ArgumentParser(prog="pipen")
+    subparser = parser.add_command("gbatch", help="test")
+    return CliGbatchPlugin(parser, subparser)
 
 
 def make_plugin_with_logfiles(tmp_path, stdout_text=None, stderr_text=None):
@@ -278,19 +287,35 @@ async def test_parse_args_profile_defaults_merge(tmp_path):
         "mount = 'c:d'\n"
         "location = 'us-central1'\n"
     )
-    plugin = CliGbatchPlugin(MagicMock(), MagicMock())
+    plugin = make_plugin_with_real_parser()
     ns = Namespace(
         profile="myprofile",
         command=["--", "cmd"],
         mount=["a:b"],
         location="europe-west1",
     )
-    with patch("pipen_cli_gbatch.plugins.CONFIG_FILES", [str(conf_file)]):
+    with (
+        patch("pipen_cli_gbatch.plugins.CONFIG_FILES", [str(conf_file)]),
+        patch.object(
+            sys,
+            "argv",
+            [
+                "pipen",
+                "gbatch",
+                "--mount",
+                "a:b",
+                "--location",
+                "europe-west1",
+                "--",
+                "cmd",
+            ],
+        ),
+    ):
         parsed = await plugin.parse_args(ns, [])
     # a single (non-list) mount from config is wrapped and extended
     # with the command line one
     assert parsed.mount == ["c:d", "a:b"]
-    # valid command line value is not overridden
+    # command line value is not overridden
     assert parsed.location == "europe-west1"
     # other options are stored for the daemon
     assert parsed._other_opts == {"custom_opt": "val"}
@@ -315,8 +340,8 @@ async def test_parse_args_defaults_skip_none_and_command():
     assert parsed.bar == "x"
     assert parsed._other_opts == {"other": 1}
 
-    # a bool default is considered valid and does not override the
-    # command line value
+    # a bool default is not treated as user-supplied, so the profile value
+    # fills it when nothing was typed on the command line
     ns = Namespace(profile=None, command=["--", "cmd"], flag=False)
     with patch.object(
         CliGbatchPlugin,
@@ -324,7 +349,152 @@ async def test_parse_args_defaults_skip_none_and_command():
         new=AsyncMock(return_value={"scheduler_opts": {"flag": True}}),
     ):
         parsed = await plugin.parse_args(ns, [])
-    assert parsed.flag is False
+    assert parsed.flag is True
+
+
+async def test_parse_args_profile_fills_bool_and_non_none_defaults(tmp_path):
+    # regression: profile values were dropped when the argparse default was
+    # a bool (store_true) or a non-None value
+    conf_file = tmp_path / "conf.toml"
+    conf_file.write_text(
+        "[myprofile]\n"
+        "[myprofile.scheduler_opts]\n"
+        "no_external_ip_address = true\n"
+        "recheck_interval = 30\n"
+        "error_strategy = 'retry'\n"
+    )
+    plugin = make_plugin_with_real_parser()
+    ns = Namespace(
+        profile="myprofile",
+        command=["--", "cmd"],
+        no_external_ip_address=False,
+        recheck_interval=60,
+        error_strategy="halt",
+    )
+    with (
+        patch("pipen_cli_gbatch.plugins.CONFIG_FILES", [str(conf_file)]),
+        patch.object(sys, "argv", ["pipen", "gbatch", "--", "cmd"]),
+    ):
+        parsed = await plugin.parse_args(ns, [])
+    assert parsed.no_external_ip_address is True
+    assert parsed.recheck_interval == 30
+    assert parsed.error_strategy == "retry"
+
+
+async def test_parse_args_cli_bool_and_value_override_profile(tmp_path):
+    conf_file = tmp_path / "conf.toml"
+    conf_file.write_text(
+        "[myprofile]\n"
+        "[myprofile.scheduler_opts]\n"
+        "no_external_ip_address = false\n"
+        "recheck_interval = 30\n"
+    )
+    plugin = make_plugin_with_real_parser()
+    ns = Namespace(
+        profile="myprofile",
+        command=["--", "cmd"],
+        no_external_ip_address=True,
+        recheck_interval=5,
+    )
+    with (
+        patch("pipen_cli_gbatch.plugins.CONFIG_FILES", [str(conf_file)]),
+        patch.object(
+            sys,
+            "argv",
+            [
+                "pipen",
+                "gbatch",
+                "--no-external-ip-address",
+                "--recheck-interval",
+                "5",
+                "--",
+                "cmd",
+            ],
+        ),
+    ):
+        parsed = await plugin.parse_args(ns, [])
+    assert parsed.no_external_ip_address is True
+    assert parsed.recheck_interval == 5
+
+
+async def test_parse_args_cli_equals_form_overrides_profile(tmp_path):
+    conf_file = tmp_path / "conf.toml"
+    conf_file.write_text(
+        "[myprofile]\n"
+        "[myprofile.scheduler_opts]\n"
+        "recheck_interval = 30\n"
+    )
+    plugin = make_plugin_with_real_parser()
+    ns = Namespace(
+        profile="myprofile",
+        command=["--", "cmd"],
+        recheck_interval=5,
+    )
+    with (
+        patch("pipen_cli_gbatch.plugins.CONFIG_FILES", [str(conf_file)]),
+        patch.object(
+            sys,
+            "argv",
+            ["pipen", "gbatch", "--recheck-interval=5", "--", "cmd"],
+        ),
+    ):
+        parsed = await plugin.parse_args(ns, [])
+    assert parsed.recheck_interval == 5
+
+
+async def test_parse_args_command_args_do_not_override_profile(tmp_path):
+    # options after "--" belong to the command, not to gbatch
+    conf_file = tmp_path / "conf.toml"
+    conf_file.write_text(
+        "[myprofile]\n"
+        "[myprofile.scheduler_opts]\n"
+        "recheck_interval = 30\n"
+    )
+    plugin = make_plugin_with_real_parser()
+    ns = Namespace(
+        profile="myprofile",
+        command=["--", "cmd"],
+        recheck_interval=60,
+    )
+    with (
+        patch("pipen_cli_gbatch.plugins.CONFIG_FILES", [str(conf_file)]),
+        patch.object(
+            sys,
+            "argv",
+            ["pipen", "gbatch", "--", "tool", "--recheck-interval", "5"],
+        ),
+    ):
+        parsed = await plugin.parse_args(ns, [])
+    assert parsed.recheck_interval == 30
+
+
+async def test_parse_args_dotted_pre_parse_option_overrides_profile(tmp_path):
+    conf_file = tmp_path / "conf.toml"
+    conf_file.write_text(
+        "[myprofile]\n"
+        "[myprofile.scheduler_opts.allocationPolicy]\n"
+        'instances = [{policy = {machineType = "n1-standard-4"}}]\n'
+    )
+    plugin = make_plugin_with_real_parser()
+    argv = [
+        "pipen",
+        "gbatch",
+        "--profile",
+        "myprofile",
+        "--allocationPolicy.instances[0].policy.bootDisk.sizeGb",
+        "1024",
+        "--",
+        "cmd",
+    ]
+    ns, unparsed = plugin.parser.parse_known_args(argv[1:])
+    with (
+        patch("pipen_cli_gbatch.plugins.CONFIG_FILES", [str(conf_file)]),
+        patch.object(sys, "argv", argv),
+    ):
+        parsed = await plugin.parse_args(ns, unparsed)
+    assert parsed.allocationPolicy == {
+        "instances": [{"policy": {"bootDisk": {"sizeGb": 1024}}}]
+    }
 
 
 async def test_parse_args_no_profile_no_defaults(tmp_path):
