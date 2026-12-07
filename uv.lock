@@ -3217,14 +3217,14 @@ dev = [
 
 [[package]]
 name = "pipen-poplog"
-version = "1.1.9"
+version = "1.1.10"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pipen" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/5f/00/1c2305f3702242fb1750ba28c249f9ec00de230b7b76df5ebfd5c11adcf1/pipen_poplog-1.1.9.tar.gz", hash = "sha256:8c5d365d3424b2df7f14aefbe6563751d4f94b890737cccc3b3c6f4f943a4cf2", size = 470824, upload-time = "2026-12-04T20:36:46.011Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ea/4b/03a99a383f8d65349aee6600f545f6db40019a25ad9e03dc2c11937997ae/pipen_poplog-1.1.10.tar.gz", hash = "sha256:11a46fd302e14618698246dbf1260b608ec609acd0d44611bf310d4fac758f4b", size = 596961, upload-time = "2026-12-07T04:23:10.435Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8e/fa/a10b732b7657bfd6ab74682613a5a90309ff8760d0413b88d3818fe487ae/pipen_poplog-1.1.9-py3-none-any.whl", hash = "sha256:43113dd241868e2fff117d9d93225dd87f2c3779eb9131816374b3b6a0ebfee3", size = 7588, upload-time = "2026-12-04T20:36:45.077Z" },
+    { url = "https://files.pythonhosted.org/packages/a4/0b/180e72278874f6f3ab01f35ab0443bd26bf6fb14143ac4e05d96898f4c7e/pipen_poplog-1.1.10-py3-none-any.whl", hash = "sha256:8ad58603f38d202881fc9da3776fa0ccaf527bc2b39de3408663d5f0dbd0b42d", size = 7596, upload-time = "2026-12-07T04:23:09.668Z" },
 ]
 
 [[package]]
@@ -4277,7 +4277,7 @@ wheels = [
 
 [[package]]
 name = "xqute"
-version = "2.3.4"
+version = "2.3.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
@@ -4285,9 +4285,9 @@ dependencies = [
     { name = "rich" },
     { name = "simplug" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d6/cf/82e9dd14294f3bcd687f514b728109e17d21de3847d299e57dbd50cfab33/xqute-2.3.4.tar.gz", hash = "sha256:0996d5652b6a650688e538c26d390cc1b749035f65527ed95a7007045a198e4d", size = 765218, upload-time = "2026-12-06T07:20:13.544Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e3/26/f9d3cff558823e01ae96a9ae09b36589958805e9d58fc495f750e3134b0c/xqute-2.3.5.tar.gz", hash = "sha256:25a06ff588e6512fa0516033e586de22d388102aeb31f76e7896c047dd726b30", size = 768959, upload-time = "2026-12-07T03:08:58.945Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b6/cc/306c236b8e6e5fc86f19c8ec62be17c3e195fa229e78e372e8f7597e3591/xqute-2.3.4-py3-none-any.whl", hash = "sha256:628476c0dcd79d838ca254cc626ba5f3b34eeb5c82dbbd543c75d5e26501acf2", size = 66342, upload-time = "2026-12-06T07:20:12.369Z" },
+    { url = "https://files.pythonhosted.org/packages/5a/33/1a9f3ac5710980e0c5acebf2674f1e3b0e7f6cdfbfc4f47506f20c4b633f/xqute-2.3.5-py3-none-any.whl", hash = "sha256:7ba846bea46206961e63bf61d332d614b9c18943ccabd82adf660c87200bbde8", size = 67970, upload-time = "2026-12-07T03:08:57.782Z" },
 ]
 
 [[package]]
