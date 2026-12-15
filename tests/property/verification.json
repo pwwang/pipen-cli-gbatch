@@ -1,0 +1,256 @@
+{
+ "repo": "pipen-cli-gbatch",
+ "suite": {
+  "rc": 0,
+  "wall_s": 4.11,
+  "tail": "............................                                             [100%]\n============================= slowest 5 durations ==============================\n0.42s call     tests/property/test_daemon_properties.py::test_run_wait_passes_envs_to_feed\n0.35s call     tests/property/test_daemon_properties.py::test_run_wait_handles_already_running\n0.25s call     tests/property/test_daemon_properties.py::test_run_nowait_prints_view_logs_guidance\n0.24s call     tests/property/test_plugin_properties.py::test_profile_mount_merge\n0.22s call     tests/property/test_daemon_properties.py::test_run_nowait_refetches_missing_jid\n28 passed in 3.91s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_profile_inherits_default_and_overrides",
+   "pre_fix_commit": "e32dabff2db0f11532c3faa579179ad01cefd9e6",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.4,
+   "tail": "    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_plugin_properties.py:17: in <module>\n    import pipen_cli_gbatch\npipen_cli_gbatch/__init__.py:72: in <module>\n    from yunpath import AnyPath, GSPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_plugin_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.09s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_profile_defaults_fill_list_options",
+   "pre_fix_commit": "150556fa13f50d24cb5bdd33efd807c3e244d62a",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_plugin_properties.py:17: in <module>\n    import pipen_cli_gbatch\npipen_cli_gbatch/__init__.py:72: in <module>\n    from yunpath import AnyPath, GSPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_plugin_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.09s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_profile_mount_merge",
+   "pre_fix_commit": "91c3480cd86b817425b0ee0242e5c6b8018fcf1e",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_plugin_properties.py:17: in <module>\n    import pipen_cli_gbatch\npipen_cli_gbatch/__init__.py:72: in <module>\n    from yunpath import AnyPath, GSPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_plugin_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.09s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_parse_args_plain_other_opts",
+   "pre_fix_commit": "62c43482235d2ba5bb0557d9eee5da150a60152a",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 3.2,
+   "tail": "E   AssertionError: assert not True\nE    +  where True = hasattr(Namespace(profile=None, command=['cmd'], plain=True, _other_opts={}), '_other_opts')\nE   Falsifying example: test_parse_args_plain_other_opts(\nE       plain=True,\nE       other_opts={},  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_plugin_properties.py::test_parse_args_plain_other_opts\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 2.78s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_cli_help_lists_options",
+   "pre_fix_commit": "270cbe2520ce134acd3c8d72b5b26721ede7b889",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.3,
+   "tail": " in test_cli_help_lists_options\n    assert flag in help_text\nE   AssertionError: assert '--version' in '\\x1b[1m\\x1b[4mUsage\\x1b[0m\\x1b[0m: pipen gbatch [options] -- <command>\\n\\n\\x1b[1m\\x1b[4mOptional Arguments\\x1b[0m\\x1b...ously run command\\n  > pipen gbatch --view-logs all --name my-daemon-name \\\\\\n      --workdir gs://my-bucket/workdir\\n'\n=========================== short test summary info ============================\nFAILED tests/property/test_plugin_properties.py::test_cli_help_lists_options\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.12s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_cli_usage_mentions_command_placeholder",
+   "pre_fix_commit": "2eca0683f066dcb2c5fb86f506951b3453ac7090",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.3,
+   "tail": "______________ test_cli_usage_mentions_command_placeholder __________________\n../../wt/pipen-cli-gbatch/tests/property/test_plugin_properties.py:198: in test_cli_usage_mentions_command_placeholder\n    assert \"pipen gbatch\" in usage\nE   AssertionError: assert 'pipen gbatch' in <MagicMock name='mock.usage' id='132228428545376'>\n=========================== short test summary info ============================\nFAILED tests/property/test_plugin_properties.py::test_cli_usage_mentions_command_placeholder\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.13s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_cli_no_args_prints_help_and_exits_zero",
+   "pre_fix_commit": "01477cfe0c2ab883a3280b8e501bf75e1ab8d510",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.3,
+   "tail": ".run_until_complete(main)\n/home/pwwang/.local/share/uv/python/cpython-3.9.25-linux-x86_64-gnu/lib/python3.9/asyncio/base_events.py:647: in run_until_complete\n    return future.result()\npipen_cli_gbatch/__init__.py:919: in parse_args\n    if known_parsed.command:\nE   AttributeError: 'Namespace' object has no attribute 'command'\n=========================== short test summary info ============================\nFAILED tests/property/test_plugin_properties.py::test_cli_no_args_prints_help_and_exits_zero\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.14s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_pipeline_workdir_falls_back_to_command_arg",
+   "pre_fix_commit": "5d29a276ccbdb6a7003fadcbb5dc3d991df1ada2",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:18: in <module>\n    from pipen_cli_gbatch import (\npipen_cli_gbatch/__init__.py:72: in <module>\n    from yunpath import AnyPath, GSPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.15s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_plain_workdir_with_mount_as_cwd",
+   "pre_fix_commit": "275b8a6e7f4c8b9b1b1b0cf040a7c85a314325ed",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:18: in <module>\n    from pipen_cli_gbatch import (\npipen_cli_gbatch/__init__.py:72: in <module>\n    from yunpath import AnyPath, GSPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.13s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_mounted_to_cloud_resolves_paths_async",
+   "pre_fix_commit": "638b67ea047024d1f00649cf1e9e9bec7ba0082a",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 14.9,
+   "tail": "E       bucket='a0',  # or any other generated value\nE       rootseg='a',  # or any other generated value\nE       rel_segs=[],  # or any other generated value\nE       work_segs=['0'],  # or any other generated value\nE       as_list=False,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_daemon_properties.py::test_mounted_to_cloud_resolves_paths_async\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 14.17s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_plain_daemon_name_nonempty_stable",
+   "pre_fix_commit": "cdfa66d287f69b29588f8890bbf6df844ff7563a",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:18: in <module>\n    from pipen_cli_gbatch import (\npipen_cli_gbatch/__init__.py:72: in <module>\n    from yunpath import AnyPath, GSPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.13s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_pipeline_log_path_includes_command_name",
+   "pre_fix_commit": "57fdc916da583c4b447ce62215454ee95685768e",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "odule\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:18: in <module>\n    from pipen_cli_gbatch import (\nE   ImportError: cannot import name 'CliGbatchDaemonPlain' from 'pipen_cli_gbatch' (/home/pwwang/github/.opt-run/property/prefix/pipen-cli-gbatch-57fdc916da/pipen_cli_gbatch/__init__.py)\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.14s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_jobname_prefix_sanitized_valid",
+   "pre_fix_commit": "f521b3c9ecec12673992f3174165810ab30bf766",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "odule\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:18: in <module>\n    from pipen_cli_gbatch import (\nE   ImportError: cannot import name 'CliGbatchDaemonPlain' from 'pipen_cli_gbatch' (/home/pwwang/github/.opt-run/property/prefix/pipen-cli-gbatch-f521b3c9ec/pipen_cli_gbatch/__init__.py)\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.13s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_jobname_prefix_bounded_length_deterministic",
+   "pre_fix_commit": "f204eebc772d16d7b4bb86e2bf19c9c5f2001e4c",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "odule\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:18: in <module>\n    from pipen_cli_gbatch import (\nE   ImportError: cannot import name 'CliGbatchDaemonPlain' from 'pipen_cli_gbatch' (/home/pwwang/github/.opt-run/property/prefix/pipen-cli-gbatch-f204eebc77/pipen_cli_gbatch/__init__.py)\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.14s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_add_mount_normalizes_mount_to_list",
+   "pre_fix_commit": "302874e9a79eb94a1d9d8956f2cfdd895d7beba2",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:18: in <module>\n    from pipen_cli_gbatch import (\npipen_cli_gbatch/__init__.py:72: in <module>\n    from yunpath import AnyPath, GSPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.14s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_labels_list_converted_to_dict",
+   "pre_fix_commit": "8cceee76362d0ed5c8ee388d8c96f9c7e2f39483",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.4,
+   "tail": "    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:18: in <module>\n    from pipen_cli_gbatch import (\npipen_cli_gbatch/__init__.py:72: in <module>\n    from yunpath import AnyPath, GSPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.15s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_async_config_arg_resolution",
+   "pre_fix_commit": "85dc7ba6014f89e43eba199444cb1564ab4a40db",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "odule\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:18: in <module>\n    from pipen_cli_gbatch import (\nE   ImportError: cannot import name 'CliGbatchDaemonPlain' from 'pipen_cli_gbatch' (/home/pwwang/github/.opt-run/property/prefix/pipen-cli-gbatch-85dc7ba601/pipen_cli_gbatch/__init__.py)\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.13s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_run_wait_passes_envs_to_feed",
+   "pre_fix_commit": "1a30c3846cd5b5df59aaff65f11c366c8391b5ca",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "odule\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:18: in <module>\n    from pipen_cli_gbatch import (\nE   ImportError: cannot import name 'CliGbatchDaemonPlain' from 'pipen_cli_gbatch' (/home/pwwang/github/.opt-run/property/prefix/pipen-cli-gbatch-1a30c3846c/pipen_cli_gbatch/__init__.py)\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.13s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_run_wait_handles_already_running",
+   "pre_fix_commit": "b3de5695bf94431f2455bad8e0cae90c7cc7bc05",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "odule\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:18: in <module>\n    from pipen_cli_gbatch import (\nE   ImportError: cannot import name 'CliGbatchDaemonPlain' from 'pipen_cli_gbatch' (/home/pwwang/github/.opt-run/property/prefix/pipen-cli-gbatch-b3de5695bf/pipen_cli_gbatch/__init__.py)\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.13s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_run_nowait_refetches_missing_jid",
+   "pre_fix_commit": "81522c8f0f8c92eb16561dd6741fa3ca2531c834",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "odule\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:18: in <module>\n    from pipen_cli_gbatch import (\nE   ImportError: cannot import name 'CliGbatchDaemonPlain' from 'pipen_cli_gbatch' (/home/pwwang/github/.opt-run/property/prefix/pipen-cli-gbatch-81522c8f0f/pipen_cli_gbatch/__init__.py)\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.14s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_run_nowait_prints_view_logs_guidance",
+   "pre_fix_commit": "a9744a148808e5acadaa34043b9981d94ef00478",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "odule\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:18: in <module>\n    from pipen_cli_gbatch import (\nE   ImportError: cannot import name 'CliGbatchDaemonPlain' from 'pipen_cli_gbatch' (/home/pwwang/github/.opt-run/property/prefix/pipen-cli-gbatch-a9744a1488/pipen_cli_gbatch/__init__.py)\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.14s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_pipeline_run_wait_unlinks_stale_log",
+   "pre_fix_commit": "c3870427768dc3fbc1f3982f2c0b6a4c928edca4",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 3.4,
+   "tail": "    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:18: in <module>\n    from pipen_cli_gbatch import (\npipen_cli_gbatch/__init__.py:72: in <module>\n    from yunpath import AnyPath, GSPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.13s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_plugin_waits_for_running_log_file",
+   "pre_fix_commit": "1f24c0a04aa9c7d9d97a67bb761b2eacf23dd673",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:18: in <module>\n    from pipen_cli_gbatch import (\npipen_cli_gbatch/__init__.py:72: in <module>\n    from yunpath import AnyPath, GSPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.14s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_plugin_guards_none_poplulators",
+   "pre_fix_commit": "28a8ca731a241ad5d74c080df9e8ba2d75a7796a",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:18: in <module>\n    from pipen_cli_gbatch import (\npipen_cli_gbatch/__init__.py:72: in <module>\n    from yunpath import AnyPath, GSPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.14s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_log_residues_decoded_before_printing",
+   "pre_fix_commit": "1ded31d931f7947378d1f93e3f952c0407425e26",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "share/uv/python/cpython-3.9.25-linux-x86_64-gnu/lib/python3.9/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:22: in <module>\n    from pipen_cli_gbatch.mixin import mounted_to_cloud\nE   ModuleNotFoundError: No module named 'pipen_cli_gbatch.mixin'\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.13s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_plugin_sets_log_paths_on_job_start",
+   "pre_fix_commit": "2d7c2c90c748e2b86558ef39879c561cefc3f368",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-cli-gbatch/tests/property/test_daemon_properties.py:18: in <module>\n    from pipen_cli_gbatch import (\npipen_cli_gbatch/__init__.py:72: in <module>\n    from yunpath import AnyPath, GSPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_daemon_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.14s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_daemon_properties.py::test_view_logs_bypasses_command_name_and_outdir_setup",
+   "pre_fix_commit": "972d56bed7193abdc93526f6cc2c088339ff93e3",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 7.9,
+   "tail": "file, for pipen pipeline to run via `pipen gbatch`.\nE   Falsifying example: test_view_logs_bypasses_command_name_and_outdir_setup(\nE       # The test always failed when commented parts were varied together.\nE       mode='stdout',  # or any other generated value\nE       name='A',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_daemon_properties.py::test_view_logs_bypasses_command_name_and_outdir_setup\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 7.61s",
+   "attempts": 1
+  }
+ ],
+ "errors": []
+}

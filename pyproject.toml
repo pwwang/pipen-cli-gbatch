@@ -35,6 +35,7 @@ dev = [
    "pytest-xdist>=3.8.0,<4",
    "pytest-forked>=1.6.0,<2",
    "backports-asyncio-runner>=1.1.0,<2; python_version < '3.11'",
+   "hypothesis>=6.141.1",
 ]
 
 [tool.pytest.ini_options]
