@@ -2,20 +2,19 @@ from __future__ import annotations
 
 import asyncio
 import sys
-from typing import Sequence
+from typing import TYPE_CHECKING, Sequence
 from argparse import Namespace
 from contextlib import suppress
 from pathlib import Path
 
-from simpleconf import Config, ProfileConfig
-from panpath import GSPath, PanPath
 from xqute import plugin
 from xqute.utils import logger
 from pipen.defaults import CONFIG_FILES
 from pipen.cli import AsyncCLIPlugin
-from pipen_args.parser_ import _pre_parse
-from pipen_poplog import LogsPopulator
 from .version import __version__
+
+if TYPE_CHECKING:
+    from panpath import GSPath
 
 
 class XquteCliGbatchPlugin:
@@ -41,6 +40,8 @@ class XquteCliGbatchPlugin:
             name: The plugin name.
             log_start: Whether to start logging when job starts.
         """
+        from pipen_poplog import LogsPopulator
+
         self.name = name
         self.stdout_file = stdout_file
         self.stdout_populator = LogsPopulator()
@@ -240,6 +241,8 @@ class CliGbatchPlugin(AsyncCLIPlugin):
         if not profile:
             return {}
 
+        from simpleconf import ProfileConfig
+
         conf = await ProfileConfig.a_load(
             *config_files,
             ignore_nonexist=True,
@@ -257,6 +260,8 @@ class CliGbatchPlugin(AsyncCLIPlugin):
             subparser: The subparser for this specific command.
         """
         super().__init__(parser, subparser)
+        from pipen_args.parser_ import _pre_parse
+
         subparser.usage = "pipen gbatch [options] -- <command>"
         subparser.pre_parse = _pre_parse  # type: ignore
         subparser.epilog = """\033[1;4mExamples\033[0m:
@@ -293,6 +298,9 @@ class CliGbatchPlugin(AsyncCLIPlugin):
         """  # noqa: E501
 
         """Add command-line arguments specific to the gbatch plugin."""
+        from panpath import PanPath
+        from simpleconf import Config
+
         argfile = PanPath(__file__).parent / "daemon_args.toml"
         args_def = Config.load(argfile, loader="toml")
         mutually_exclusive_groups = args_def.get("mutually_exclusive_groups", [])
