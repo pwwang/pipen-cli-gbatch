@@ -59,8 +59,6 @@ Note that the daemon pipeline will always be running without caching, so that th
 command will always be executed when the pipeline is run.
 """
 
-from .plugins import CliGbatchPlugin
-from .daemons import CliGbatchDaemonPlain, CliGbatchDaemonPipeline
 from .version import __version__
 
 __all__ = (
@@ -69,3 +67,27 @@ __all__ = (
     "CliGbatchDaemonPipeline",
     "__version__",
 )
+
+
+def __getattr__(name: str):
+    if name in ("plugins", "daemons", "mixin"):
+        from importlib import import_module
+
+        module = import_module(f".{name}", __name__)
+        globals()[name] = module
+        return module
+
+    if name in (
+        "CliGbatchPlugin",
+        "CliGbatchDaemonPlain",
+        "CliGbatchDaemonPipeline",
+    ):
+        from importlib import import_module
+
+        submodule = "plugins" if name == "CliGbatchPlugin" else "daemons"
+        module = import_module(f".{submodule}", __name__)
+        value = getattr(module, name)
+        globals()[name] = value
+        return value
+
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
